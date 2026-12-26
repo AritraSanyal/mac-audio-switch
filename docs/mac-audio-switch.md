@@ -137,5 +137,3 @@ And switching the output device is just one call:
   device's `AudioObjectID`.
 
 ## What to do now?????
-
-l
