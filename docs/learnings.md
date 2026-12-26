@@ -32,9 +32,9 @@ fn main() {
 
 ```
 
-For compiling the rust file `rustc <file name>` is used and the
-binary is created after the compilation as `<file_name>` which can be
-executed as `./<file_name>`
+For compiling the rust file `rustc <file name>` is used and the binary is
+created after the compilation as `<file_name>` which can be executed as
+`./<file_name>`
 
 ### Anatomy of Rust Program
 
@@ -47,26 +47,24 @@ fn main() {
 ```
 
 These lines define the function `main`, the **first code** that runs in every
-executable rust program. The above accepts no parameters, and returns
-nothing. If there were parameters, they would go within `()`.
+executable rust program. The above accepts no parameters, and returns nothing.
+If there were parameters, they would go within `()`.
 
 The funciton body is wrapped `{}`. Rust _requires_ curly braces arround all
 function bodies.
 
-> [!NOTE]
-> `rustfmt` -> official rust formatter included with standard rust
+> [!NOTE] `rustfmt` -> official rust formatter included with standard rust
 > distribution as `rustc` is.
 
-The body hold the following code:
-`println!("Hello, world");`
+The body hold the following code: `println!("Hello, world");`
 
 This prints text on to the screen. There are**three details** to notice
 
-1. `println!` is a Rust **macro**. Has it been a funciton
-   it would have been just `println`, without that `!`,
+1. `println!` is a Rust **macro**. Has it been a funciton it would have been
+   just `println`, without that `!`,
 
-   > [!NOTE]
-   > **Macros** are a way to wirte a code that generates code to extend Rust Syntax
+   > [!NOTE] **Macros** are a way to wirte a code that generates code to extend
+   > Rust Syntax
    >
    > For now `!`, means that its calling a macro not a function and that macros
    > doesn't alwase follow rust syntax.
@@ -74,8 +72,8 @@ This prints text on to the screen. There are**three details** to notice
 2. We see the `Hellow, World` string we pass that as an argument to `println!`
    and the string is printed on the screen
 
-3. We end with `;`, which means that the expression is over and next is
-   ready to begin
+3. We end with `;`, which means that the expression is over and next is ready to
+   begin
 
 ### Compilation and Execution
 
@@ -98,9 +96,9 @@ main.pdb
 main.rs
 ```
 
-On every machine the executable will have the same name as the source program, on
-Windows it will have .exe extention and one more extra output `.pdb`, containing
-debug information. The main can be run as:
+On every machine the executable will have the same name as the source program,
+on Windows it will have .exe extention and one more extra output `.pdb`,
+containing debug information. The main can be run as:
 
 ```shell
 $ ./main # or .\main if windows
@@ -108,27 +106,26 @@ Hello, World
 
 ```
 
-> [!IMPORTANT]
-> Rust is an **_aheah-of-time compiled_** language, which means we can compile a
-> program and give it to some one else and they can run it, even without having
-> Rust installed.
+> [!IMPORTANT] Rust is an **_aheah-of-time compiled_** language, which means we
+> can compile a program and give it to some one else and they can run it, even
+> without having Rust installed.
 >
 > If you give someoen a _.py_, _.rb_ or _.js_, they would need to have `python`,
-> `Ruby` or `javascript` installed,
-> but in those languages you need only one command to compile and run the program
+> `Ruby` or `javascript` installed, but in those languages you need only one
+> command to compile and run the program
 >
 > **_Every thing is a trade-off in language design_**
 
 Large rust projects need `Cargo` tool.
 
-> [!CHECK]
-> Rust Program Basics completed.
+> [!CHECK] Rust Program Basics completed.
 
 ---
 
 ## Hello, Cargo
 
-Tool for mangaing dependencies and running code, this comes with the `Rust` itself.
+Tool for mangaing dependencies and running code, this comes with the `Rust`
+itself.
 
 ```shell
 $ cargo --version
@@ -143,8 +140,8 @@ $ cargo new somename
     Creating binary (application) `somename` package
 ```
 
-This does all the _heavy-lifting_ for us, creating the rust `Cargo.toml`, `main.rs`
-and also intialised a new Git repo.
+This does all the _heavy-lifting_ for us, creating the rust `Cargo.toml`,
+`main.rs` and also intialised a new Git repo.
 
 **TOML** stands for _Tom's Obvious, Minimal Language_, configuration format for
 Cargo and should look something like,
@@ -170,8 +167,8 @@ Contents of _Cargo.toml_ is genereted by `cargo new`
 
 ### Building and runing a cargo project
 
-Cargo can build, the project, for the first time, when compiled, a new file: _Cargo.lock_ is
-created. This tracks version of dependencies in the project.
+Cargo can build, the project, for the first time, when compiled, a new file:
+_Cargo.lock_ is created. This tracks version of dependencies in the project.
 
 ```shell
 $ cargo build
@@ -195,8 +192,8 @@ Hello, world!
 
 See `cargo run`, did not compile the project again, as there has been no change.
 
-Cargo also provides, `cargo check`, which quickely checks your code to make sure it compiles, but
-doesn't produce an executable:
+Cargo also provides, `cargo check`, which quickely checks your code to make sure
+it compiles, but doesn't produce an executable:
 
 ```shell
 ❯ cargo check
@@ -206,12 +203,12 @@ doesn't produce an executable:
 
 ### Building for Release
 
-When the project is finally ready for release: can use
-`cargo build --release` to compile it with optimizations. This will
-create an execuatble in _target/release_ insted of _target/debug_.
+When the project is finally ready for release: can use `cargo build --release`
+to compile it with optimizations. This will create an execuatble in
+_target/release_ insted of _target/debug_.
 
-The optimizations will make you Rust code run faster, but turning
-them on lengthens the time it takes the program to compile.
+The optimizations will make you Rust code run faster, but turning them on
+lengthens the time it takes the program to compile.
 
 > [!SUMMARY]
 >
@@ -232,7 +229,8 @@ them on lengthens the time it takes the program to compile.
 
 ## Programming a Gussing Game
 
-First hands on project will learn about `let, match`, associated funcitons and all.
+First hands on project will learn about `let, match`, associated funcitons and
+all.
 
 ```rust
 use std::io;
@@ -251,8 +249,8 @@ fn main() {
 }
 ```
 
-`use std::io;`: its importing the `io` input/output library from `std`,
-standard library.
+`use std::io;`: its importing the `io` input/output library from `std`, standard
+library.
 
 > [!IMPORTANT]
 >
@@ -261,8 +259,8 @@ standard library.
 
 `let mut guess = String::new();`
 
-This creates a variable to store user input, `mut`, means that the variable
-is mutable.
+This creates a variable to store user input, `mut`, means that the variable is
+mutable.
 
 ```rust
     io::stdin()
@@ -270,25 +268,25 @@ is mutable.
         .expect("Failed to read line");
 ```
 
-**_Taking user input_** :
-This takes the user input, ie we are calling the `stdin()`, fromt he `io`
-library.
+**_Taking user input_** : This takes the user input, ie we are calling the
+`stdin()`, fromt he `io` library.
 
 `.read_line()` calls teh the input handle to get input. and we are passing
-`&mut guess`, here `&` is refrence, mut is for tell its mutalbe and guess the where its pointing to.
+`&mut guess`, here `&` is refrence, mut is for tell its mutalbe and guess the
+where its pointing to.
 
 **_Handeling Potential Failure_** :
 
-`read_line` puts whatever the user enters into the string we pass to it, but
-it also returns a `Result` value.
+`read_line` puts whatever the user enters into the string we pass to it, but it
+also returns a `Result` value.
 
-This `Result` is an `enumeration`, often callend _enum_, which is a type of
-that can be in one of multiple possible states. We call each possible state a _variant._
+This `Result` is an `enumeration`, often callend _enum_, which is a type of that
+can be in one of multiple possible states. We call each possible state a
+_variant._
 
-`Result`'s variant are `Ok` and `Err`.
-The `Ok`, variant indicates teh operation was successful, and it contains the
-successfully generated value. The `Err`variant means the operation failed,
-and it returns what and how it failed.
+`Result`'s variant are `Ok` and `Err`. The `Ok`, variant indicates teh operation
+was successful, and it contains the successfully generated value. The
+`Err`variant means the operation failed, and it returns what and how it failed.
 
 `.expect("Failed to read line")`, this handels what happens if `Err` is returns.
 
@@ -306,15 +304,13 @@ use rand::prelude::*;
  let secret_number = rand::rng().random_range(1..=100);
 ```
 
-`rand` -> external crate,
-`rng()` -> constructor function, func in side `rand`.
+`rand` -> external crate, `rng()` -> constructor function, func in side `rand`.
 `rand::rng()` -> cretes and returns a instance of `ThreadRng`.
-`.random_range()`: is the method.
-`start..=end`: range expression, both side inclusive
+`.random_range()`: is the method. `start..=end`: range expression, both side
+inclusive
 
-> [!NOTE]
-> : Cargo has `cargo doc --open` or its alias `cargo d --open`
-> this opens the documentation of the all the dependencies in the code.
+> [!NOTE] : Cargo has `cargo doc --open` or its alias `cargo d --open` this
+> opens the documentation of the all the dependencies in the code.
 
 **_Comparing the Guess_**
 
@@ -326,15 +322,15 @@ match guess.cmp(&secret_number) {
 }
 ```
 
-There is a _problem_ with this, **guess** is a _String_ and _secret_number_
-is an _Integer_.
+There is a _problem_ with this, **guess** is a _String_ and _secret_number_ is
+an _Integer_.
 
 ```rust
 let guess: u32 = guess.trim().parse().expect("Pleaes type a number!");
 ```
 
-This **code** will run for **once** and there will be **no second** try.
-For that put it in in `loop` and add a break when the guess is correct.
+This **code** will run for **once** and there will be **no second** try. For
+that put it in in `loop` and add a break when the guess is correct.
 
 ```rust
     loop {
@@ -401,9 +397,7 @@ fn main() {
 
 > [!TLDR]
 >
-> `loop` -> literal loop
-> `match` -> matches with value
-> `.cmp()` -> compares
+> `loop` -> literal loop `match` -> matches with value `.cmp()` -> compares
 > `Ordering` -> enum reprenting the result of `.cmp()`
 
 ---
@@ -412,9 +406,9 @@ fn main() {
 
 ### 1. **Variability and Mutability**
 
-Variables are declared by `let`, by default, variables are
-**Non Mutable**, that is they cant be changed.
-While declaring the variable adding `mut` makes them **mutable**.
+Variables are declared by `let`, by default, variables are **Non Mutable**, that
+is they cant be changed. While declaring the variable adding `mut` makes them
+**mutable**.
 
 ```rust
 let x = 5;
@@ -427,18 +421,16 @@ x = 4;
 
 ```
 
-- **Declaring Constants**:
-  Declared using `const`, and type _must_ be annotated. Can be in _any_ scope.
-  And can _only_ be set to constant expressionand, _not_ the result of a value that could
-  only be compiled at runtime
+- **Declaring Constants**: Declared using `const`, and type _must_ be annotated.
+  Can be in _any_ scope. And can _only_ be set to constant expressionand, _not_
+  the result of a value that could only be compiled at runtime
 
   ```rust
   const THREE_HOURS_IN_SECONDS: u32 = 60 * 60 * 3;
   ```
 
-- **Shadowing**:
-  Declaring a new variable with same name as a previous variable. The 1st is
-  _shadowed_ by the second.
+- **Shadowing**: Declaring a new variable with same name as a previous variable.
+  The 1st is _shadowed_ by the second.
 
   ```rust
     fn main() {
@@ -456,8 +448,7 @@ x = 4;
     }
   ```
 
-  > [!NOTE]
-  > Using the `let` and _shadowing_ we can also change the type of the
+  > [!NOTE] Using the `let` and _shadowing_ we can also change the type of the
   > shadwoed variable, like
   >
   > ```rust
@@ -477,9 +468,8 @@ x = 4;
 ### 2. Data Types
 
 Every thing in Rust has a _data type_, which tells rust which kind of data is
-being specified, so that it knows _how_ to work with that data.
-There is **two** main sub categories of data types, i.e. **Scalar** &
-**compound**.
+being specified, so that it knows _how_ to work with that data. There is **two**
+main sub categories of data types, i.e. **Scalar** & **compound**.
 
 #### 1. Scalar Data Types
 
@@ -487,8 +477,8 @@ The Scaler data types represents a single type. They main ones are **integers**,
 **floating-point numbers**, **Booleans** and **characters**.
 
 **_Integers:_** There are two types of it `i`, signed and `u`, unsigned along
-with their bit size like 8,16,...,128 and architecture dependent.
-We can figure out how much each one will store by
+with their bit size like 8,16,...,128 and architecture dependent. We can figure
+out how much each one will store by
 
 - **Signed**: $-(2^{n-1})$ to $2^{n-1}$
 - **Unsigned**: 0 to $2^{n}$
@@ -580,8 +570,8 @@ are same or explicit mention like `56u8` which shows that it is an `u8`
 | Binary           | 0b1111_0000 |
 | Byte(`u8` only ) | b'A'        |
 
-**_Floating-Point Type_:** Two primitive floating type `f32` and `f64`.
-The default is `f64`, same speed and more precise. All floating point are signed.
+**_Floating-Point Type_:** Two primitive floating type `f32` and `f64`. The
+default is `f64`, same speed and more precise. All floating point are signed.
 
 ```rust
 fn main() {
@@ -643,9 +633,9 @@ fn main() {
 _Compound Types_ can group multiple ones into one type. Rust has two primitive
 compound types: **Tuple Type** and **Array Type**.
 
-**_Tuple Type ->()<-_**: A _general way_ of thorough in everything together
-into one compound type. They are of **fixed length**, ie size _once_ decleraed.
-They are **accessed** through their **indices**.
+**_Tuple Type ->()<-_**: A _general way_ of thorough in everything together into
+one compound type. They are of **fixed length**, ie size _once_ decleraed. They
+are **accessed** through their **indices**.
 
 ```rust
 fn main() {
@@ -779,11 +769,11 @@ fn print_that(x: i32, label: &str) {
 
 ```
 
-**_Statement and Expressions_**: Rust is a **expression based language**, this is
-an important distinction to understand.
+**_Statement and Expressions_**: Rust is a **expression based language**, this
+is an important distinction to understand.
 
-- _Statement_ are instructions that preform some action and do not return
-  any value.
+- _Statement_ are instructions that preform some action and do not return any
+  value.
 - _Expression_ evaluate to resultant value.
 
 ```rust
@@ -810,10 +800,10 @@ fn main() {
 
 ```
 
-**_Functions with return types_**: _Need_ to mention **return type**, no need
-to mention **name**. The type can be declared with a `->`. **Return**, can be
-done with `return` (to return before the end) or not mentioning a `;` at the
-end of a function.
+**_Functions with return types_**: _Need_ to mention **return type**, no need to
+mention **name**. The type can be declared with a `->`. **Return**, can be done
+with `return` (to return before the end) or not mentioning a `;` at the end of a
+function.
 
 ```rust
 use std::io;
@@ -838,8 +828,8 @@ fn function_which_returns_what_given(x: i32) -> i32 {
 
 ### Control Flow
 
-**_`if` contiditon_**: what the hell do you think `if`, is? the **condition**
-in `if` should alwase be a bool.
+**_`if` contiditon_**: what the hell do you think `if`, is? the **condition** in
+`if` should alwase be a bool.
 
 ```rust
 use std::io;
@@ -937,8 +927,8 @@ println!("The input copy: {input_copy}");
     }
 ```
 
-2. `while`: The loop runs till the condition is true and calls `break`, when
-   the condition falis.
+2. `while`: The loop runs till the condition is true and calls `break`, when the
+   condition falis.
 
 ```rust
 // while basics
@@ -951,8 +941,8 @@ while something != 0 {
 }
 ```
 
-3. `for`: The loop runs for a condition like range(`..` for till the last
-   and or `..=` range inclusive) over some collection.
+3. `for`: The loop runs for a condition like range(`..` for till the last and or
+   `..=` range inclusive) over some collection.
 
 ```rust
 // loop over a collection
@@ -978,9 +968,9 @@ while something != 0 {
 >
 > I don't have a callout for practice but there was a question one so _hehe_.
 >
-> With all things learned from here build programs for:
-> -[x] Converting temperatures between Fahrenheit and Celcius.
-> -[x] Generate the nth Fibonacci number.
+> With all things learned from here build programs for: -[x] Converting
+> temperatures between Fahrenheit and Celcius. -[x] Generate the nth Fibonacci
+> number.
 >
 > I have done both in [this](./common_programming_concepts/).
 
@@ -988,8 +978,8 @@ while something != 0 {
 
 ## Ownership
 
-**Ownwership** is Rust's most unique feature and has deep implications for
-rest of the language. It enables rust to make memory safety guarantees without
+**Ownwership** is Rust's most unique feature and has deep implications for rest
+of the language. It enables rust to make memory safety guarantees without
 needing a _garbage collector_, so it's important to understand _how
 **ownership** works_
 
@@ -997,30 +987,48 @@ needing a _garbage collector_, so it's important to understand _how
 
 ### What is Ownership?
 
-_Ownership_ is a set of rules that govern how a _Rust_ program manages
-memory.
+_Ownership_ is a set of rules that govern how a _Rust_ program manages memory.
 
 There are mainly **three** ways of managing memory:
 
-1. A **garbage collection** regularly checks for _no-longer-used_
-   memory as the program runs.
+1. A **garbage collection** regularly checks for _no-longer-used_ memory as the
+   program runs.
 
 1. An **Explicit** method of _allocating and deallocating_ memory by the
    programmer.
 
-1. The **Rust approach**: managing memory through a system of ownership with
-   a set of dules that compiler checks.
+1. The **Rust approach**: managing memory through a system of ownership with a
+   set of dules that compiler checks.
 
 > **_The Stack and heap_**
 >
 > When a program _runs_ its virtual address space in _RAM_ is divided into
-> multiple segments, **Text Segments`.text`**, **Data Segments`.data`**,
-> **BSS Segment `.bss`**, **Heap**, **Stack** and **Memory-Mapped Region `mmap`**.
+> multiple segments, **Text Segments`.text`**, **Data Segments`.data`**, **BSS
+> Segment `.bss`**, **Heap**, **Stack** and **Memory-Mapped Region `mmap`**.
 >
 > Programmers **primarily** works with _stack and heap_. Both are part of memory
 > available during _runtime_.
 >
 > **Stack:** A stack is a stack, a orderly stack _values_ get stored above the
-> previous. The last one to enter get removed first, i.e., **_Last in first out_**.
-> _Nothing_ can be _added_ or _removed_ form the middle. **Adding** data is called
-> _pushing onto the stack_ and **removing** data is called _popping off the stack_.
+> previous. The last one to enter get removed first, i.e., **_Last in first
+> out_**. _Nothing_ can be _added_ or _removed_ form the middle. **Adding** data
+> is called _pushing onto the stack_ and **removing** data is called _popping
+> off the stack_.
+
+---
+
+### Ownership and Borrowing
+
+- Every value has one owner.
+- `&x` = **shared (read-only) borrow**. You let a function read x without giving
+  it away.
+- `&mut x` = **mutalbe (read & write) borrow**. You let a function modify `x`.
+  (Only one `&mut` at a time).
+- simple numbers like `u32` implement `Copy`, so passing them copies the number
+  insted of moving it.
+
+### Unsafe {...}
+
+- Because I am dealing with Core Audio which is a C API, Rust can't verify its
+  pointers. Calling any C function must sit inside an `unsafe {...}` block.
+  **Must keep those block small**
