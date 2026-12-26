@@ -76,7 +76,9 @@ to `coreauidod` (a shingle system daemon managed by `launchd`). It:
 - Mixes audio from all apps into one stream per output devie.
 - Keeps track of **default** devices
 
-`coreauidod` doesn't have just one default device-it has three:
+### About this `coreaudiod`
+
+`coreaudiod` doesn't have just one default device-it has three:
 
 1. **Default Output**(`kAudioHardwarePropertyDefaultOutputDevie`) -> normall app
    audio (Spotify, browser, games).
@@ -88,6 +90,8 @@ When switching audio from macOS Control Center, it changes Default Output (and
 usually System Output isn't changed separately unless you pic it in System
 Settings). In this cli, it is to be decided whether to switch just Default
 Output or Both
+
+### About HAL
 
 The **Hardware abstraction Layer (HAL)** inside `CoreAudio.framework` models
 everything as an **Audio Object** with a `u32` ID (`AudioObjectID`):
@@ -101,8 +105,10 @@ everything as an **Audio Object** with a `u32` ID (`AudioObjectID`):
   across reboots or unplug/replug. They are to be discoverd live by ID and match
   by name or UID.
 
-To read or write anything on a Auido Object, you pass a 3-field address struct
-called `AudioObjectPropertyAddress`:
+### How to interact with Audio Object
+
+To read or write anything on a Auido Object, you pass a **3-field address
+struct** called `AudioObjectPropertyAddress`:
 
 1. `mSelector` -> what you want (eg, `Devices`, `DeviceName`,
    `DefaultOutputDevice`, `StreamConfiguration`).
@@ -114,6 +120,8 @@ called `AudioObjectPropertyAddress`:
 
    > "On **Object** `System (1)`, give me **Selector** `DefaultOutputDevices`,
    > in **Scope** `Global`, **Element** `Main`."
+
+### The problematic part
 
 Because HAL is a C API and doesn't know how big a result is ahead of time (for
 example, how many devies are connected), reading a property is always two calls:
@@ -127,3 +135,7 @@ And switching the output device is just one call:
 - `AudioObjectSetPropertyData(...)` on `kAudioObjectSystemObject` with
   `kAudioHardwarePropertyDefaultOutputDevice` and a pointer to the target
   device's `AudioObjectID`.
+
+## What to do now?????
+
+l
